@@ -112,7 +112,9 @@
         "build:storybook": "storybook build",
         "test:storybook": "vitest run --config vitest.storybook.config.js",
         "test:unit": "vitest run --config vitest.config.js",
-        "test:all": "pnpm run test:unit && pnpm run test:storybook"
+        "test:all": "pnpm run test:unit && pnpm run test:storybook",
+        "visual:check": "visual-check test",
+        "visual:update": "visual-check update"
     },
     "peerDependencies": {
         "jspdf": ">=3.0.1",
@@ -128,6 +130,10 @@
         "@storybook/addon-vitest": "^10.6.10",
         "@storybook/vue3-vite": "^10.6.10",
         "@types/node": "^25.9.12",
+        "@visual-check/chromium": "158.0.0",
+        "@visual-check/cli": "0.2.5",
+        "@visual-check/storybook": "0.2.5",
+        "@visual-check/storybook-addon": "0.2.5",
         "@vitejs/plugin-vue": "^6.1.1",
         "@vitest/browser-playwright": "^5.1.2",
         "@vue/compiler-dom": "3.5.46",

@@ -7,7 +7,11 @@ export default {
             builder: { viteConfigPath: '.storybook/vite.config.js' },
         },
     },
-    addons: ['@storybook/addon-docs', '@storybook/addon-vitest'],
+    addons: [
+        '@storybook/addon-docs',
+        '@storybook/addon-vitest',
+        '@visual-check/storybook-addon',
+    ],
     core: { disableTelemetry: true },
     async viteFinal(config) {
         // Do not load the production library's multi-entry build or build plugins.

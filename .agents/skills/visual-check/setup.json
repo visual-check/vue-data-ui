@@ -1,0 +1,20 @@
+{
+  "cli": {
+    "command": [
+      "pnpm",
+      "exec",
+      "visual-check"
+    ],
+    "cwd": "../../.."
+  },
+  "storybooks": {
+    "vue-data-ui": {
+      "command": [
+        "pnpm",
+        "run",
+        "storybook"
+      ],
+      "cwd": "../../.."
+    }
+  }
+}
