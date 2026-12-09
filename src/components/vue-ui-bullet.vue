@@ -974,5 +974,6 @@ defineExpose({
 }
 .vue-ui-bullet {
     position: relative;
+    padding: 12px;
 }
 </style>
