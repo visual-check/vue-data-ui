@@ -6,6 +6,7 @@ import {
     clickElements,
 } from '../support/scenario.js';
 import VueUiCursor from '../../src/components/vue-ui-cursor.vue';
+import { visualCheck } from '../../.storybook/visual-check';
 function createCases(env) {
     const { select, mountSubject, resize } = env;
     const cases = {};
@@ -229,4 +230,19 @@ export default {
 export const Renders = {
     name: 'renders',
     play: async (context) => runScenario(context, createCases, 'Renders'),
+};
+
+// visual-check: the click wave is removed by a 1 s timer; once its animation is finished the ring shows its base style until then.
+Renders.parameters = {
+    ...Renders.parameters,
+    ...visualCheck({
+        wait: async () => {
+            const deadline = Date.now() + 3000;
+            while (
+                document.querySelector('[data-cy="wave"]') &&
+                Date.now() < deadline
+            )
+                await new Promise((resolve) => setTimeout(resolve, 50));
+        },
+    }),
 };

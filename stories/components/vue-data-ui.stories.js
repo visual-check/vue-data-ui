@@ -3,6 +3,7 @@ import VueDataUi from '../../src/components/vue-data-ui.vue';
 import { components } from '../fixtures/components.js';
 import { expect } from 'storybook/test';
 import { expectWrappedChart } from '../support/wrappedChart.js';
+import { visualCheck } from '../../.storybook/visual-check';
 export default {
     title: 'Utilities/VueDataUi',
     component: VueDataUi,
@@ -658,4 +659,16 @@ export const VueUiCirclePack = {
     play: async ({ canvasElement }) => {
         await expectWrappedChart(canvasElement, components[63]);
     },
+};
+
+// visual-check: The carousel scrolls its rows on a requestAnimationFrame loop that never ends, so no two captures agree.
+VueUiCarouselTable.parameters = {
+    ...VueUiCarouselTable.parameters,
+    ...visualCheck({ disable: true }),
+};
+
+// visual-check: the story renders the error an unknown component name raises.
+InvalidComponent.parameters = {
+    ...InvalidComponent.parameters,
+    ...visualCheck({ pageErrors: 'warn' }),
 };

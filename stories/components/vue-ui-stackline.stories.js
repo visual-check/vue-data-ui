@@ -3,6 +3,7 @@ import { scenarioRender, runScenario, visible } from '../support/scenario.js';
 import { commonFeatures } from '../support/common.js';
 import VueUiStackline from '../../src/components/vue-ui-stackline.vue';
 import { components } from '../fixtures/components.js';
+import { visualCheck } from '../../.storybook/visual-check';
 function createCases(env) {
     const { aliases, select, mountSubject, fixtures } = env;
     const cases = {};
@@ -341,4 +342,10 @@ export const DenseData = {
 export const DotVisibility = {
     name: 'controls permanent and hover-only dots independently',
     play: async (context) => runScenario(context, createCases, 'DotVisibility'),
+};
+
+// visual-check: the dense chart is wider than the viewport by design.
+DenseData.parameters = {
+    ...DenseData.parameters,
+    ...visualCheck({ allowOverflow: true }),
 };

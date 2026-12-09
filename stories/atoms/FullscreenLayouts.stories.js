@@ -3,6 +3,7 @@ import { nextTick } from 'vue';
 import { page } from '../support/browserPage.js';
 import { scenarioRender, runScenario } from '../support/scenario.js';
 import { components } from '../fixtures/components.js';
+import { visualCheck } from '../../.storybook/visual-check';
 
 const charts = import.meta.glob('../../src/components/*.vue');
 const extraFixtures = {
@@ -507,3 +508,9 @@ export const NativeCanvas = fullscreenStory('VueUiXyCanvas', true);
 export const NativeDonut = fullscreenStory('VueUiDonut', true);
 
 export const HorizontalBar = fullscreenStory('VueUiHorizontalBar');
+
+// visual-check: The carousel scrolls its rows on a requestAnimationFrame loop that never ends, so no two captures agree.
+CarouselTable.parameters = {
+    ...CarouselTable.parameters,
+    ...visualCheck({ disable: true }),
+};

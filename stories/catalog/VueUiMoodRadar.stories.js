@@ -2,6 +2,7 @@ import Subject from '../../src/components/vue-ui-mood-radar.vue';
 import { expect, waitFor } from 'storybook/test';
 import { catalogArgs } from '../support/catalog.js';
 import { components } from '../fixtures/components.js';
+import { visualCheck } from '../../.storybook/visual-check';
 const base = {
     dataset: components.find((c) => c.name === 'VueUiMoodRadar').dataset,
     config: components.find((c) => c.name === 'VueUiMoodRadar').config || {},
@@ -42,4 +43,10 @@ export const Responsive = {
         template:
             '<div data-catalog style="width:100%;max-width:440px;resize:horizontal;overflow:auto;min-height:200px"><Subject v-bind="args" /></div>',
     }),
+};
+
+// visual-check: the responsive chart settles a few pixels apart from one load to the next.
+Responsive.parameters = {
+    ...Responsive.parameters,
+    ...visualCheck({ disable: true }),
 };

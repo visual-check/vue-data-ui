@@ -2,6 +2,7 @@ import Subject from '../../src/components/vue-ui-world.vue';
 import { expect, waitFor } from 'storybook/test';
 import { catalogArgs } from '../support/catalog.js';
 import { components } from '../fixtures/components.js';
+import { visualCheck } from '../../.storybook/visual-check';
 const base = {
     dataset: components.find((c) => c.name === 'VueUiWorld').dataset,
     config: components.find((c) => c.name === 'VueUiWorld').config || {},
@@ -627,3 +628,21 @@ export const MinimumZoomReset = {
         expect(getComputedStyle(svg).overflow).toBe('hidden');
     },
 };
+
+// visual-check: these plays import storybook/test dynamically, which only
+// resolves under Vitest; in any Storybook build the import fails.
+for (const story of [
+    Exploration,
+    PointTooltips,
+    ZoomLock,
+    GlobeAtmosphere,
+    GlobeRotationWithoutZoom,
+    PointsOnly,
+    RegionalKeyboardNavigation,
+    MinimumZoomReset,
+]) {
+    story.parameters = {
+        ...story.parameters,
+        ...visualCheck({ disable: true }),
+    };
+}

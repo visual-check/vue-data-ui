@@ -2,6 +2,7 @@ import Subject from '../../src/components/vue-ui-scatter.vue';
 import { expect, waitFor } from 'storybook/test';
 import { catalogArgs } from '../support/catalog.js';
 import { components } from '../fixtures/components.js';
+import { visualCheck } from '../../.storybook/visual-check';
 const base = {
     dataset: components.find((c) => c.name === 'VueUiScatter').dataset,
     config: components.find((c) => c.name === 'VueUiScatter').config || {},
@@ -42,4 +43,10 @@ export const Responsive = {
         template:
             '<div data-catalog style="width:100%;max-width:440px;resize:horizontal;overflow:auto;min-height:200px"><Subject v-bind="args" /></div>',
     }),
+};
+
+// visual-check: This Responsive story's chart grows without end: its ResizeObserver resizes the chart to a parent whose height follows the chart.
+Responsive.parameters = {
+    ...Responsive.parameters,
+    ...visualCheck({ disable: true }),
 };

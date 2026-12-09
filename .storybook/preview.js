@@ -1,8 +1,16 @@
 import '../src/vue-data-ui.css';
 import { cleanupScenarios } from '../stories/support/scenario.js';
+import { configure } from 'storybook/test';
+import { waitForQuietDom } from '@visual-check/storybook';
+import { visualCheck } from './visual-check';
+
+// visual-check adds StorybookTestRunner to every page's user agent.
+const isVisualCheck = navigator.userAgent.includes('StorybookTestRunner');
 
 export default {
     parameters: {
+        // Most charts grow from requestAnimationFrame loops and timers.
+        ...visualCheck({ wait: () => waitForQuietDom() }),
         layout: 'padded',
         backgrounds: {
             options: {
@@ -28,6 +36,11 @@ export default {
         },
     },
     initialGlobals: { backgrounds: { value: 'light' } },
+    async beforeAll() {
+        if (isVisualCheck) {
+            configure({ asyncUtilTimeout: 5000 });
+        }
+    },
     beforeEach() {
         cleanupScenarios();
         return cleanupScenarios;

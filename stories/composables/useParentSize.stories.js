@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import VueUiDonut from '../../src/components/vue-ui-donut.vue';
 import VueUiXy from '../../src/components/vue-ui-xy.vue';
 import { useParentSize } from '../../src/useParentSize';
+import { visualCheck } from '../../.storybook/visual-check';
 
 export default {
     title: 'Utilities/useParentSize',
@@ -248,4 +249,18 @@ export const GrowthLimitsWithVueUiXy = {
         true,
     ),
     play: testGrowthLimits('[data-cy="xy-svg"]'),
+};
+
+// visual-check: the chart is capped at window.innerHeight, so it grows with the viewport that a full-page capture
+// grows to the page. Without that growth, the page is captured beyond the viewport, which resizes it to 1 x 1 and
+// back, and the donut regrows from its smallest size.
+GrowthLimitsWithVueUiDonut.parameters = {
+    ...GrowthLimitsWithVueUiDonut.parameters,
+    ...visualCheck({ disable: true }),
+};
+
+// visual-check: the chart is capped at window.innerHeight, so it grows with the viewport that a full-page capture grows to the page.
+GrowthLimitsWithVueUiXy.parameters = {
+    ...GrowthLimitsWithVueUiXy.parameters,
+    ...visualCheck({ growViewport: false }),
 };

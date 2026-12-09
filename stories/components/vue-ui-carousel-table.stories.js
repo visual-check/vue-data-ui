@@ -9,6 +9,7 @@ import { commonFeatures } from '../support/common.js';
 import { nextTick as storyNextTick } from 'vue';
 import VueUiCarouselTable from '../../src/components/vue-ui-carousel-table.vue';
 import { components } from '../fixtures/components.js';
+import { visualCheck } from '../../.storybook/visual-check';
 function createCases(env) {
     const { aliases, select, mountSubject, spy, fixtures } = env;
     const cases = {};
@@ -154,4 +155,10 @@ export default {
 export const Renders = {
     name: 'renders',
     play: async (context) => runScenario(context, createCases, 'Renders'),
+};
+
+// visual-check: The carousel scrolls its rows on a requestAnimationFrame loop that never ends, so no two captures agree.
+Renders.parameters = {
+    ...Renders.parameters,
+    ...visualCheck({ disable: true }),
 };
